@@ -24,6 +24,12 @@ INSERT INTO public.reserve_status(id_status, reserve_status)
       (2, 'Cancelada'),
       (3, 'Realizada');
 
+-- Datos ficticios de prueba. Contraseña de todos los usuarios: Demo1234 (guardada con bcrypt)
 INSERT INTO public.users(id_user, id_user_type, user_name, user_last_name, email, hash_password, cellphone, balance, created_date, cedula)
 	VALUES 
-      (1, 1 , 'Fernando' , 'Novillo', 'ferchon123443@gmail.com', 'Fernando12', '0994637276', 0, LOCALTIMESTAMP, '0604401919');
+      (1, 0, 'Andrea', 'Salazar', 'admin.comedor@example.com', '$2b$12$ciF8GbE4KOZ5n6gvrxDqKus54hcdT9oXr1DddfgKLTNl3XM1OAfNS', '0990000001', 0, LOCALTIMESTAMP, '0600000001'),
+      (2, 1, 'Mateo', 'Paredes', 'mateo.paredes@example.com', '$2b$12$ciF8GbE4KOZ5n6gvrxDqKus54hcdT9oXr1DddfgKLTNl3XM1OAfNS', '0990000002', 20.00, LOCALTIMESTAMP, '0600000002'),
+      (3, 2, 'Lucía', 'Herrera', 'lucia.herrera@example.com', '$2b$12$ciF8GbE4KOZ5n6gvrxDqKus54hcdT9oXr1DddfgKLTNl3XM1OAfNS', '0990000003', 15.50, LOCALTIMESTAMP, '0600000003'),
+      (4, 3, 'Diego', 'Castillo', 'diego.castillo@example.com', '$2b$12$ciF8GbE4KOZ5n6gvrxDqKus54hcdT9oXr1DddfgKLTNl3XM1OAfNS', '0990000004', 8.75, LOCALTIMESTAMP, '0600000004');
+
+SELECT setval(pg_get_serial_sequence('public.users', 'id_user'), (SELECT MAX(id_user) FROM public.users));
